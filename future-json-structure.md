@@ -33,8 +33,7 @@
 					id: 1
 					label: 'Test form',
 					groups: [1],
-					controls: ['submit', 'reset'],
-					layout: '<form method="{action}">
+					layout: '<form method="{{action}}">
 						<fieldset data-group="{group.1.id}">
 							<!-- elements should be restricted to be inside their groups field set -->
 							<legend>{groups.1.label}</legend>
