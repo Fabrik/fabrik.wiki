@@ -73,7 +73,7 @@
 				id: 1,
 				creator: 1,
 				label: 'Task name',
-				field: '<input type="text" length="20" placeholder="Enter a task" />',
+				field: {group1: '<input type="text" length="20" placeholder="Enter a task" />', group2: 'Not allowed'},
 				name 'name',
 				plugin : {type: 'field', length: 20, password: false, placeholder: 'Enter a task'},
 				group: 1,
