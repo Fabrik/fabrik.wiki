@@ -92,7 +92,6 @@
 			},
 		]
 		
-`
 user: {
 	id: 1,
 	name: 'Rob',
@@ -109,3 +108,5 @@ usergroups: {
 	userid: 1
 	groupid: 1
 }
+
+`
