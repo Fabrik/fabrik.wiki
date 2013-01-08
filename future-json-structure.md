@@ -1,4 +1,4 @@
-`// form
+<pre>
 {
 app: 'Todo'
 description: 'My todos',
@@ -47,4 +47,5 @@ elements: [
 			tip: ''
 		},
 	]
-}`
+}
+</pre>
