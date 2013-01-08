@@ -10,7 +10,7 @@ forms: [
 			label: 'Test form',
 			groups: [1],
 			controls: ['submit', 'reset'],
-			layout: '<form method="{action}">
+			layout: '\<form method="{action}">
 				<div class="row-fluid">
 					<div class="span6">{tasks.name}</div>
 					<div class="span6">{tasks.createdate}</div>
