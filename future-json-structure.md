@@ -1,5 +1,4 @@
 `
-
 	{
 		app: 'Todo'
 		description: 'My todos',
@@ -42,6 +41,7 @@
 				label: 'Tasks',
 				repeat: false,
 				repeats: [min, max]
+				elements: [1, 2]
 			}
 		],
 	elements: [
@@ -65,5 +65,4 @@
 				validations: [{type: 'notempty', msg: 'please enter a create date}]
 			},
 		]
-
 `
