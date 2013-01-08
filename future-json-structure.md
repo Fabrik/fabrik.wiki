@@ -26,8 +26,7 @@
 				id: 1,
 				name: 'tasks',
 				label: 'Tasks',
-				repeat: false,
-				repeats: [min, max]
+				repeat: {on: false, min: 0, max: 10}
 			}
 		],
 	elements: [
