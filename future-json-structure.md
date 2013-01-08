@@ -93,18 +93,18 @@
 		]
 		
 
-	user: {
+	user: [{
 		id: 1,
 		name: 'Rob',
 		email: 'rob@test.com'
 		groups: [1, 2]
-	}
+	}]
 
-	groups: {
+	groups: [{
 		id: 1,
 		label: 'Registered',
 		adaptors: [{site: 'http://myblog.com', 'type': 'Joomla', equivalent: 3}] // Map view access level of 3 to group id = 1
-	}
+	}]
 
 
 `
