@@ -8,7 +8,7 @@
 	forms: [
 			{
 				id: 1
-				label: 'Test form',
+				label: 'Add a todo',
 				groups: [1],
 				controls: ['submit', 'reset'],
 				layout: '<form method="{action}">
