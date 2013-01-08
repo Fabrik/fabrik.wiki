@@ -10,6 +10,21 @@
 			label: 'Outstanding Tasks',
 			order: [{element: 1, direction: 'desc', default: true}]
 			columns: [{element: 2, label: 'date', filter: {type: field}, {element: 1, label: ''}],
+			layout: '<table>
+						<thead>
+							<tr>
+								<th>{{tasks.name.label}}</th>
+								<th>{{tasks.createdate.label}}</th>
+							</tr>
+						</thead>
+						<tbody>
+						{{#each rows}}
+							<tr>
+								<td>{{this.name}}</td>
+								<td>{{this.createdate}}</td>
+							</tr>
+						{{/each}}
+					</table>'
 			form: {
 					id: 1
 					label: 'Test form',
@@ -20,13 +35,17 @@
 							<!-- elements should be restricted to be inside their groups field set -->
 							<legend>{groups.1.label}</legend>
 							<div class="row-fluid">
-								<div class="span6">{tasks.name}</div>
-								<div class="span6">{tasks.createdate}</div>
+								<div class="span6">
+									<label>{{task.name.label}} {{tasks.name.field}}</label>
+								</div>
+								<div class="span6">
+									<label>{{tasks.createdate.label}} {{tasks.createdate.field}}</label>
+								</div>
 							</div>
 						</fieldset>
 
-						{button.submit}
-						{button.reset}
+						{{controls.submit}}
+						{{controls.reset}}
 						</form>'
 				}
 		]
@@ -50,8 +69,9 @@
 				id: 1,
 				creator: 1,
 				label: 'Task name',
+				field: '<input type="text" length="20" placeholder="Enter a task" />',
 				name 'name',
-				plugin : {type: 'field', length: 20, password: true, placeholder: 'Enter a task'},
+				plugin : {type: 'field', length: 20, password: false, placeholder: 'Enter a task'},
 				group: 1,
 				tip: 'tip text'
 			},
@@ -60,11 +80,12 @@
 				creator: 1,
 				label: 'Create date',
 				name: 'createdate',
-				plugin : {type: 'date', length: 10, password: true, placeholder: 'Enter a task'},
+				field: '<input type="date" length="10" />',
+				plugin : {type: 'date', length: 10,
 				group: 1,
 				tip: '',
 				validations: [{type: 'notempty', msg: 'please enter a create date}]
 			},
 		]
-
+		
 `
