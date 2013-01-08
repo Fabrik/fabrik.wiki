@@ -5,7 +5,7 @@
 		description: 'My todos',
 		creator: 1,
 		createDate: 'yyyy-mm-dd',
-		lists: [
+		lists: [{
 			id: 1,
 			label: 'Outstanding Tasks',
 			order: [{element: 1, direction: 'desc', default: true}]
@@ -48,7 +48,7 @@
 						{{controls.reset}}
 						</form>'
 				}
-		]
+		}]
 	}
 
 	// Groups & elements are not in apps - so they can be reused in multiple apps.
