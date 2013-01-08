@@ -92,21 +92,22 @@
 			},
 		]
 		
-user: {
-	id: 1,
-	name: 'Rob',
-	email: 'rob@test.com'
-}
 
-groups: {
-	id: 1,
-	label: 'Registered',
-	adaptors: [{site: 'http://myblog.com', 'type': 'Joomla', equivalent: 3}] // Map view access level of 3 to group id = 1
-}
+	user: {
+		id: 1,
+		name: 'Rob',
+		email: 'rob@test.com'
+	}
 
-usergroups: {
-	userid: 1
-	groupid: 1
-}
+	groups: {
+		id: 1,
+		label: 'Registered',
+		adaptors: [{site: 'http://myblog.com', 'type': 'Joomla', equivalent: 3}] // Map view access level of 3 to group id = 1
+	}
+
+	usergroups: {
+		userid: 1
+		groupid: 1
+	}
 
 `
