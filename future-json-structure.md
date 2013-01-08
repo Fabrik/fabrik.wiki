@@ -1,6 +1,4 @@
 `
-
-
 	{
 		app: 'Todo'
 		description: 'My todos',
@@ -10,7 +8,7 @@
 			id: 1,
 			label: 'Outstanding Tasks',
 			order: [{element: 1, direction: 'desc', default: true}]
-			columns: [{element: 2, label: 'date'}, {element: 1, label: ''}],
+			columns: [{element: 2, label: 'date', filter: {type: field}, {element: 1, label: ''}],
 			form: {
 					id: 1
 					label: 'Test form',
@@ -62,8 +60,8 @@
 				name: 'createdate',
 				plugin : {type: 'date', length: 10, password: true, placeholder: 'Enter a task'},
 				group: 1,
-				tip: ''
+				tip: '',
+				validations: [{type: 'notempty', msg: 'please enter a create date}]
 			},
 		]
-
 `
