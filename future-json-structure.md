@@ -108,3 +108,31 @@
 
 
 `
+
+## What we'd add:
+
+* GUI to build the layouts 
+* Some form of mapping for host sites to parse in their users info/user groups to the web service
+
+## What we're removing:
+
+* The concept of parent / child elements 
+* Option for form to not record to db - everything will
+
+What we're not going to implement to start with :
+
+* Publishing start/end dates
+* csv/pdf views
+* custom list links
+* element js events
+* column calculations
+* connections
+* schedule
+* packages
+* list joins
+
+## Conceptualy what would be different:
+
+* Every group treated as a join (we wont implement an interface for this yet but it would simplyfy things when we do add it in
+* Groups would be re-usable and sharable between users.
+* Reconsider if popups are the best display medium for additonal info when rendering in mobile or in an iframe.
