@@ -1,4 +1,5 @@
 `
+
 	{
 		app: 'Todo'
 		description: 'My todos',
@@ -65,4 +66,5 @@
 				validations: [{type: 'notempty', msg: 'please enter a create date}]
 			},
 		]
+
 `
