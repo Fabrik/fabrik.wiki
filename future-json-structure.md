@@ -5,6 +5,10 @@
 		description: 'My todos',
 		creator: 1,
 		createDate: 'yyyy-mm-dd',
+		layout: '<div class="row-fluid">
+					<div class="span6">{{widgets.list.1}}</div>
+					<div class="span6">{{widgets.list.1.form}}</div>
+				</div>",
 		lists: [{
 			id: 1,
 			label: 'Outstanding Tasks',
@@ -60,7 +64,7 @@
 				name: 'tasks',
 				label: 'Tasks',
 				repeat: false,
-				repeats: [min, max]
+				repeats: {min: 0, max: 10}
 				elements: [1, 2]
 			}
 		],
@@ -89,3 +93,19 @@
 		]
 		
 `
+user: {
+	id: 1,
+	name: 'Rob',
+	email: 'rob@test.com'
+}
+
+groups: {
+	id: 1,
+	label: 'Registered',
+	adaptors: [{site: 'http://myblog.com', 'type': 'Joomla', equivalent: 3}] // Map view access level of 3 to group id = 1
+}
+
+usergroups: {
+	userid: 1
+	groupid: 1
+}
