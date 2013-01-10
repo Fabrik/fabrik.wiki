@@ -135,3 +135,21 @@ What we're not going to implement to start with :
 * Every group treated as a join (we wont implement an interface for this yet but it would simplyfy things when we do add it in
 * Groups would be re-usable and sharable between users.
 * Reconsider if popups are the best display medium for additonal info when rendering in mobile or in an iframe.
+
+So possible record structure might be:
+
+`
+	// Main form record
+	{
+		id: 1
+		datetime: 'yyyy-mm-dd',
+	}
+
+	// Group (id = 1) records
+	{
+		id: 1
+		parent_id: 1 // ref to form.id
+		label: 'Warks'
+	}
+`
+
