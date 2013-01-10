@@ -139,6 +139,7 @@ What we're not going to implement to start with :
 So possible record structure might be:
 
 `
+
 	// Main form record
 	{
 		id: 1
@@ -151,5 +152,6 @@ So possible record structure might be:
 		parent_id: 1 // ref to form.id
 		label: 'Warks'
 	}
+
 `
 
