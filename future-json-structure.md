@@ -150,8 +150,40 @@ So possible record structure might be:
 	{
 		id: 1
 		parent_id: 1 // ref to form.id
-		label: 'Warks'
+		label: 'Warks',
+		checkbox: {'value1': true, 'value3': true},
 	}
 
 `
 
+Elements could be repeatable if they're arrays:
+
+`
+
+	// Group (id = 1) records
+	{
+		id: 1
+		parent_id: 1 // ref to form.id
+		label: ['Warks'],
+		checkbox: [{'value1': true, 'value3': true}]
+	}
+
+`
+
+''URI Structure''
+
+Itegrate the idea of apps from the start and use REST style urls:
+
+View a app called shop:
+
+http://site.com/shop
+
+View shop products:
+
+http://site.com/shop/products/
+
+View a product
+
+http://site.com/shop/products/the-lord-of-the-rings/ (would require the slug to be unique)
+
+Each page can define its main Global layout?
