@@ -187,3 +187,7 @@ View a product
 http://site.com/shop/products/the-lord-of-the-rings/ (would require the slug to be unique)
 
 Each page can define its main Global layout?
+
+Might want to use 
+
+https://github.com/oJshua/mongoose-forms as a starting point - nice way to map mongoose models onto Form classes.
