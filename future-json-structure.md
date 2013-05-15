@@ -9,7 +9,8 @@
 			id: 1,
 			label: 'Outstanding Tasks',
 			order: [{element: 1, direction: 'desc', default: true}]
-			columns: [{element: 2, label: 'date', filter: {type: field}, {element: 1, label: ''}],
+			columns: [{element: 2, label: 'date'}, {element: 1, label: 'cost'}],
+			filters: [{element: 3, type: 'field'}, {element: 4, type: 'auto-complete'}]
 			form: {
 					id: 1
 					label: 'Test form',
