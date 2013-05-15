@@ -1,18 +1,18 @@
 Apps:	
-`[{
+`
+	[{
 		app: 'Todo'
 		description: 'My todos',
 		creator: 1,
 		createDate: 'yyyy-mm-dd',
 		lists: [1, 2, 4]
-	}]`
+	}]
+`
 
 
 Lists
 
-`
-
- [
+`[
 			{
 			id: 1,
 			label: 'Outstanding Tasks',
