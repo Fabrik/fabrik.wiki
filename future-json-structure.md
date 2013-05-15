@@ -23,12 +23,12 @@ Lists
 					layout: 'template'
 				}
 		}
-	]`
-
-
+	]
+`
+	// Lists forms, Groups & elements are not in apps - so they can be reused in multiple apps.
 `
 
-	// Lists forms, Groups & elements are not in apps - so they can be reused in multiple apps.
+
 	
 	groups: [
 			{
