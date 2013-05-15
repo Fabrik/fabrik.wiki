@@ -11,7 +11,9 @@ Apps:
 
 Lists
 
-`[
+`
+
+	[
 			{
 			id: 1,
 			label: 'Outstanding Tasks',
