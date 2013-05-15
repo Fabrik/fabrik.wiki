@@ -5,16 +5,11 @@
 		description: 'My todos',
 		creator: 1,
 		createDate: 'yyyy-mm-dd',
-		layout: '<div class="row-fluid">
-					<div class="span6">{{widgets.list.1}}</div>
-					<div class="span6">{{widgets.list.1.form}}</div>
-				</div>",
 		lists: [{
 			id: 1,
 			label: 'Outstanding Tasks',
 			order: [{element: 1, direction: 'desc', default: true}]
 			columns: [{element: 2, label: 'date', filter: {type: field}, {element: 1, label: ''}],
-			layout: 'template'
 			form: {
 					id: 1
 					label: 'Test form',
