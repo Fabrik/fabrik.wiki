@@ -8,10 +8,7 @@ Apps:
 		lists: [1, 2, 4]
 	}]
 `
-
-
 Lists
-
 `[
 			{
 			id: 1,
@@ -26,7 +23,10 @@ Lists
 					layout: 'template'
 				}
 		}
-	]
+	]`
+
+
+`
 
 	// Lists forms, Groups & elements are not in apps - so they can be reused in multiple apps.
 	
