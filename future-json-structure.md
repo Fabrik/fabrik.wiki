@@ -1,6 +1,8 @@
+Apps:	
+
 `
 
-Apps:	[{
+[{
 		app: 'Todo'
 		description: 'My todos',
 		creator: 1,
