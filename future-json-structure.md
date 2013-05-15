@@ -5,7 +5,11 @@
 		description: 'My todos',
 		creator: 1,
 		createDate: 'yyyy-mm-dd',
-		lists: [{
+		lists: [1, 2, 4]
+	}
+
+	lists [
+			{
 			id: 1,
 			label: 'Outstanding Tasks',
 			order: [{element: 1, direction: 'desc', default: true}]
@@ -17,10 +21,10 @@
 					groups: [1],
 					layout: 'template'
 				}
-		}]
-	}
+		}
+	]
 
-	// Groups & elements are not in apps - so they can be reused in multiple apps.
+	// Lists forms, Groups & elements are not in apps - so they can be reused in multiple apps.
 	
 	groups: [
 			{
