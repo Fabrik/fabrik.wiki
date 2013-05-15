@@ -20,11 +20,11 @@ Lists
 			label: 'Outstanding Tasks',
 			order: [{element: 1, direction: 'desc', default: true}]
 			columns: [{element: 2, label: 'date'}, {element: 1, label: 'cost'}],
-			filters: [{element: 3, type: 'field'}, {element: 4, type: 'auto-complete'}]
+			filters: [{element: 3, type: 'field'}, {element: 4, type: 'auto-complete'}],
+			groups: [1, 2],
 			form: {
-					id: 1
 					label: 'Test form',
-					groups: [1],
+					intro: 'Intro to this form',
 					layout: 'template'
 				}
 		}
@@ -53,10 +53,8 @@ Lists forms, Groups & elements are not in apps - so they can be reused in multip
 				id: 1,
 				creator: 1,
 				label: 'Task name',
-				field: {group1: '<input type="text" length="20" placeholder="Enter a task" value="{{this.value}}"/>', group2: '{{this.value}}'},
 				name 'name',
 				plugin : {type: 'field', length: 20, password: false, placeholder: 'Enter a task'},
-				group: 1,
 				tip: 'tip text'
 			},
 			{
@@ -64,9 +62,7 @@ Lists forms, Groups & elements are not in apps - so they can be reused in multip
 				creator: 1,
 				label: 'Create date',
 				name: 'createdate',
-				field: '<input type="date" length="10" />',
 				plugin : {type: 'date', length: 10,
-				group: 1,
 				tip: '',
 				validations: [{type: 'notempty', msg: 'please enter a create date}]
 			},
