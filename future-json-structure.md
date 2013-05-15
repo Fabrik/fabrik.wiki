@@ -14,42 +14,12 @@
 			label: 'Outstanding Tasks',
 			order: [{element: 1, direction: 'desc', default: true}]
 			columns: [{element: 2, label: 'date', filter: {type: field}, {element: 1, label: ''}],
-			layout: '<table>
-						<thead>
-							<tr>
-								<th>{{tasks.name.label}}</th>
-								<th>{{tasks.createdate.label}}</th>
-							</tr>
-						</thead>
-						<tbody>
-						{{#each rows}}
-							<tr>
-								<td>{{this.name}}</td>
-								<td>{{this.createdate}}</td>
-							</tr>
-						{{/each}}
-					</table>'
+			layout: 'template'
 			form: {
 					id: 1
 					label: 'Test form',
 					groups: [1],
-					layout: '<form method="{{action}}">
-						<fieldset data-group="{group.1.id}">
-							<!-- elements should be restricted to be inside their groups field set -->
-							<legend>{groups.1.label}</legend>
-							<div class="row-fluid">
-								<div class="span6">
-									<label>{{task.name.label}} {{tasks.name.field}}</label>
-								</div>
-								<div class="span6">
-									<label>{{tasks.createdate.label}} {{tasks.createdate.field}}</label>
-								</div>
-							</div>
-						</fieldset>
-
-						{{controls.submit}}
-						{{controls.reset}}
-						</form>'
+					layout: 'template'
 				}
 		}]
 	}
@@ -191,3 +161,5 @@ Each page can define its main Global layout?
 Might want to use 
 
 https://github.com/oJshua/mongoose-forms as a starting point - nice way to map mongoose models onto Form classes.
+
+Ember.js with handlebars for front end display / rendering
