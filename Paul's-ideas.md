@@ -1,6 +1,6 @@
 This wiki entry is a brain-dump area for Paul to provide suggestions to Rob / Hugh for Fabrik 4.0 design.
 
-# Documentation
+# Architectural Integrity
 Create an object / methods model using a modelling tool like Modelio.
 
 Write an architecture guide which explains at a high level how Fabrik works i.e. object relationships, the event model etc.
@@ -8,7 +8,6 @@ Write an architecture guide which explains at a high level how Fabrik works i.e.
 Write a developers guide which explains coding standards and how-tos on extending Fabrik.
 Provide code comments to explain what each block of code does. 
 
-# Architectural Integrity
 Try to create and hold onto Architectural integrity i.e. be clear about objects, their relationships, their hierarchy and inheritance of methods etc. and be ruthless in keeping code clean.
 
 There should be a clear definition of how admin and run-time transactions flow.
@@ -16,6 +15,8 @@ There should be a clear definition of how admin and run-time transactions flow.
 There should be a clear separation between admin and run-time code, so that packager can package a run-time environment without any admin functionality.
 
 All common functionality should be handled by parent objects and / or helper objects. Ideally it should not be possible to find the same code in two places.
+
+All of this should result in code that is more modular and easier to understand, extend and bug-fix, and which (because of its clean lines) is less likely to have bugs in the first place.
 
 # Separate Tables and Lists
 Lists are currently a combination of table definitions and a tabular display of data. I believe that these should be separated into separate objects. All SQL interaction with the DB should be through the Table objects. Lists should be like Forms i.e. have a combination of Groups.
@@ -75,7 +76,28 @@ Reference to a placeholder in the current record or a parent would return a sing
 # HTML
 Clean and consistent use of ids and classes - all fb ids and classes should have a consistent naming convention i.e. fb_xxxx_name where xxxxx indicates what type of class or id it is, name indicates group or element no or name (TBD) in a way which makes it unique. Repeat group whatevers will have identical classes, but indexed ids.
 
-I haven't spent any time working with existing JS, so not sure how cleanly architected it is. Only experience is that JS stuff seems a little unreliable - repeat groups +/- don't work on multi-page - not sure why multi-page would affect that. But same approach to architectural purity should apply to JS. Provide lots of helper functions and APIs so that code is never duplicated. Provide clean hierarchies. If we can use the plugin concept in JS that would be good too.
+Provide ability to override style on an element by element basis.
+
+Provide ability to provide css on a form by form / list by list basis. (Simple textarea field holding the CSS which is added in-line so that user doesn't need to edit php files.)
+
+I haven't spent any time working with existing JS, so not sure how cleanly architected it is. Only experience is that JS stuff seems a little unreliable - repeat groups +/- don't work on multi-page - not sure why multi-page would affect that. But same approach to architectural purity should apply to JS. Provide lots of helper functions and APIs so that code is never duplicated. Provide clean hierarchies. Provide comprehensive event model so that all JS is coded within the architecture rather than trying to bolt onto the outside. If we can extend the plugin concept in JS that would be good too.
 
 # Security
 In addition to actual Joomla access levels, access levels should be defined as Inherited - so ability to do x can be explicitly set for each element or inherited from the group or inherited from the form. This should avoid a lot of defining of access levels during development and should also provide better functionality.
+
+# Constraints
+Provide parameter driven admin constraints i.e. rules which say if you try to do x on a y type of object which has z attributes, then e.g. request confirmation, or deny the request or whatever.
+
+# i18n
+Feed code commits up to transiflex and collect translations back down automatically.
+
+# Speelong
+Fix the myriad of speelong mistooks in the code esp. stuff like i18n strings.
+
+# Testing
+Find a way to define formal tests and an automated regression test suite which automatically builds an application which uses every function and regression tests it.
+
+# Community
+Find a way to involve the community more, and whilst you can't enforce it, make it clear when people start to use Fabrik that it is expected that they give back once they have got up to speed according to their abilities. Could be simply welcoming new users and pointing them the way when they are still newbies - though translation, formal testing, documentation and fixing.
+
+(There comes a point in any organisation growth when managing becomes as big a task as doing. And I think we are there. Rob (and Hugh) are struggling to cope now - they need to decide what is the core stuff they need to keep (copyright, code quality review and merging, overall design decisions, paid support and consulting, major code restructuring and development) and what can be delegated (some development and fixing, some marshalling of todo items and prioritisation, documentation, sub-contracted user development. Since this is open source, it needs to be loose and friendly and cooperative not hierarchical and autocratic.)
