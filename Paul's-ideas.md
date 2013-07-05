@@ -14,6 +14,8 @@ There should be a clear definition of how admin and run-time transactions flow.
 
 There should be a clear separation between admin and run-time code, so that packager can package a run-time environment without any admin functionality.
 
+Should we allow reimport of a package so that it can be modified and then re-exported??
+
 All common functionality should be handled by parent objects and / or helper objects. Ideally it should not be possible to find the same code in two places.
 
 All of this should result in code that is more modular and easier to understand, extend and bug-fix, and which (because of its clean lines) is less likely to have bugs in the first place.
