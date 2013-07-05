@@ -2,7 +2,9 @@ This wiki entry is a brain-dump area for Paul to provide suggestions to Rob / Hu
 
 # Documentation
 Create an object / methods model using a modelling tool like Modelio.
+
 Write an architecture guide which explains at a high level how Fabrik works i.e. object relationships, the event model etc.
+
 Write a developers guide which explains coding standards and how-tos on extending Fabrik.
 Provide code comments to explain what each block of code does. 
 
@@ -19,16 +21,23 @@ All common functionality should be handled by parent objects and / or helper obj
 Lists are currently a combination of table definitions and a tabular display of data. I believe that these should be separated into separate objects. All SQL interaction with the DB should be through the Table objects. Lists should be like Forms i.e. have a combination of Groups.
 
 Each table can have 1 or more Groups.
+
 Each group can have 0 or more Elements.
+
 Each Form / List can display 1 or more Groups.
 
 Two tables can be joined.
+
 Joins can be tight or loose (tight refers to repeat group type joins - loose to databasejoin type joins).
+
 Note: databasejoin link tables for many-to-many databasejoins are tight on one side and loose on the other.
+
 Note: This supports nested repeating groups and other complex table relationships.
 
 Table object handles interface with database.
+
 Table object ensures referential integrity.
+
 Table object marshalls SQL statements into atomic transactions and executes them in a single continuous sequence once Fabrik signals transaction ended (minimise locked records).
 
 Group and Element objects indicate to Table which elements they need. Table object works out the SQL needed to get the data and if needed to update it.
@@ -46,6 +55,7 @@ Internal code should not need to worry about whether a setting is held as a data
 
 # Backward Compatibility
 Existing F3.x lists would need to be split during upgrade.
+
 Otherwise every current user defined setting should carry across.
 
 # Control flow
