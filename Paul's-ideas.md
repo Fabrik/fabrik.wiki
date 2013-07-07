@@ -16,7 +16,7 @@ There should be a clear separation between admin and run-time code, so that pack
 
 Should we allow reimport of a package so that it can be modified and then re-exported??
 
-All common functionality should be handled by parent objects and / or helper objects. Ideally it should not be possible to find the same code in two places.
+All common functionality should be handled by parent objects and / or helper objects. Ideally it should not be possible to find the same code in two places. If this is done sufficiently well, the code should become very readable.
 
 The MVC model should be adhered to strictly - which means that the Controller handles all variations of input type (e.g. ajax vs. post, importcsv vs. post) and the model doesn't need to know about it. Similarly, the Controller/Model should marshall the output values for generic types (list, form, details, full) and the View should be the only place which is concerned with the format of the output i.e. HTML, PDF, email, CSV.  
 
