@@ -18,10 +18,12 @@ Should we allow reimport of a package so that it can be modified and then re-exp
 
 All common functionality should be handled by parent objects and / or helper objects. Ideally it should not be possible to find the same code in two places.
 
+The MVC model should be adhered to strictly - which means that the Controller handles all variations of input type (e.g. ajax vs. post, importcsv vs. post) and the model doesn't need to know about it. Similarly, the Controller/Model should marshall the output values for generic types (list, form, details, full) and the View should be the only place which is concerned with the format of the output i.e. HTML, PDF, email, CSV.  
+
 All of this should result in code that is more modular and easier to understand, extend and bug-fix, and which (because of its clean lines) is less likely to have bugs in the first place.
 
 # Separate Tables and Lists
-Lists are currently a combination of table definitions and a tabular display of data. I believe that these should be separated into separate objects. All SQL interaction with the DB should be through the Table objects. Lists should be like Forms i.e. have a combination of Groups.
+Lists are currently a combination of table definitions and a tabular display of data. I believe that these should be separated into separate objects. All SQL interaction with the DB should be through the Table objects. Lists should be like Forms i.e. have a combination of Groups. We could then perhaps extend the List concept to cover headings, sub-totals etc. in a more comprehensive way so we can handle management reporting.
 
 Each table can have 1 or more Groups.
 
