@@ -52,14 +52,20 @@ Record locking should be implemented using locked-by and locked-deadline fields 
 Ideally we should be able to avoid sessions (though I am not sure what sessions are currently used for and so not sure if they can be avoided).
 
 # Internal structure
-First phase of every admin / run-time transaction is to marshall all needed objects. (At present all routines go get stuff multiple times. The interfaces between objects should be clean - so that one object does not need to go inside a different object.
+Not only should Lists be separated into Tables and Lists-based-on-Groups, but Lists and Forms should be separated into UI based code and a separate object or objects to handle record-definitions (what fields are in a record, which ones repeat and for nested repeat groups what the relationships are) and to handle the actual data records. Most of the structuring and loading / saving etc. of records are common functions and should be done separately from the Form / List objects.
+
+The process controlling the triggering of events for records, groups and elements could be part of the RecordDefinition or Record objects, but perhaps should be a separate object in its own right.
+
+At present all routines go get stuff multiple times. The interfaces between objects should be clean - so that one object does not need to go inside a different object but instead should operate in general only through clean interfaces. There may be exceptions to this for performance reasons where structures can be simple and clean and unlikely to change - but these have to be very carefully thought through as any change to these would then impact a large quantity of code.
+
+First phase of every admin / run-time transaction is to marshall all needed objects so that they can be loaded once and then easily accessed.
 
 All user-named things should be kept separate from Fabrik internals so that user can use any name for a table, list, placeholder etc. without risk of clashes with Fabrik internals.
 
 Internal code should not need to worry about whether a setting is held as a database field or a Joomla registry/JSON parameter string. All settings should be exposed as variables - the table object should take care of how to store the data (which means that we can easily move settings from parameters to fields or back again without recoding elsewhere).
 
 # Backward Compatibility
-Existing F3.x lists would need to be split during upgrade.
+Existing F3.x lists would need to be split into tables, lists and new groups during upgrade. 
 
 Otherwise every current user defined setting should carry across.
 
@@ -72,6 +78,8 @@ Events should flow cleanly up and down the hierarchy. Events needed by e.g. only
 
 # Placeholder and Repeat Groups
 Placeholder would cleanly support repeat groups and even nested repeat groups. 
+
+Groups and RecordDefinitions and possibly Records would have generators to allow the list of elements to be traversed in a standardised way.
 
 Every element would be able to get a form index which would indicate its position in a repeating group i.e. [] in the master record, [1], [2] etc. in the first-level sub-record, [1,1],[1,2],[2,1] in the second level sub-record. 
 
@@ -95,8 +103,15 @@ Provide parameter driven admin constraints i.e. rules which say if you try to do
 # i18n
 Feed code commits up to transiflex and collect translations back down automatically.
 
+# MVC, Front-end / Back-end, php / js code separation
+Provide clean MVC separation so that UI activities are handled by the Controller, whilst the Model deals with handling the activity and View displaying the results. So e.g. Ajax handling is done in Controller and we can Ajax more with a cleaner interface.
+
+Front and back-end code should be separate so that packaging can be done cleanly with front-end code.
+
+php code, js code and the php-code that outputs to js or gets input from js should all be kept separate so that the code is clean and files are a reasonable size.
+
 # Speelong
-Fix the myriad of speelong mistooks in the code esp. stuff like i18n strings.
+Fix the myriad of speelong meestooks in the code esp. stuff like i18n strings.
 
 # Testing
 Find a way to define formal tests and an automated regression test suite which automatically builds an application which uses every function and regression tests it.
