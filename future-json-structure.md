@@ -2,7 +2,7 @@ Apps:
 
 ```json
 	[{
-		app: 'Todo'
+		"app": 'Todo'
 		description: 'My todos',
 		creator: 1,
 		createDate: 'yyyy-mm-dd',
