@@ -18,7 +18,7 @@ Lists
 			{
 			"id": 1,
 			"label": "Outstanding Tasks",
-			"order": [{"element": 1, "direction": "desc", "default": true}]
+			"order": [{"element": 1, "direction": "desc", "default": true}],
 			"columns": [{"element": 2, "label": "date"}, {"element": 1, "label": "cost"}],
 			"filters": [{"element": 3, "type": "field"}, {"element": 4, "type": "auto-complete"}],
 			"groups": [1, 2],
@@ -35,15 +35,15 @@ Lists forms, Groups & elements are not in apps - so they can be reused in multip
 
 ```json
 
-	groups: [
+	"groups": [
 			{
-				id: 1,
-				creator: 1,
-				name: 'tasks',
-				label: 'Tasks',
-				repeat: false,
-				repeats: {min: 0, max: 10}
-				elements: [1, 2]
+				"id": 1,
+				"creator": 1,
+				"name": "tasks",
+				"label": "Tasks",
+				"repeat": false,
+				"repeats": {"min": 0, "max": 10}
+				"elements": [1, 2]
 			}
 		],
 	elements: [
