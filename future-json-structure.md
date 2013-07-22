@@ -9,77 +9,78 @@ Apps:
 		"lists": [1, 2, 4]
 	}]
 ```
-
-Lists
-
-```json
-
-	[
-			{
-			"id": 1,
-			"label": "Outstanding Tasks",
-			"order": [{"element": 1, "direction": "desc", "default": true}],
-			"columns": [{"element": 2, "label": "date"}, {"element": 1, "label": "cost"}],
-			"filters": [{"element": 3, "type": "field"}, {"element": 4, "type": "auto-complete"}],
-			"groups": [1, 2],
-			"form": {
-					"label": "Test form",
-					"intro": "Intro to this form",
-					"layout": "template"
-				}
-		}
-	]
-```
-
 Lists forms, Groups & elements are not in apps - so they can be reused in multiple apps.
 
+### List ###
+
 ```json
 
-	"groups": [
-			{
-				"id": 1,
-				"creator": 1,
-				"name": "tasks",
-				"label": "Tasks",
-				"repeat": false,
-				"repeats": {"min": 0, "max": 10}
-				"elements": [1, 2]
-			}
-		],
-	elements: [
-			{
-				id: 1,
-				creator: 1,
-				label: 'Task name',
-				name 'name',
-				plugin : {type: 'field', length: 20, password: false, placeholder: 'Enter a task'},
-				tip: 'tip text'
-			},
-			{
-				id: 2,
-				creator: 1,
-				label: 'Create date',
-				name: 'createdate',
-				plugin : {type: 'date', length: 10,
-				tip: '',
-				validations: [{type: 'notempty', msg: 'please enter a create date}]
-			},
-		]
+{
+	"id": 1,
+	"label": "Outstanding Tasks",
+	"order": [{"element": 1, "direction": "desc", "default": true}],
+	"columns": [{"element": 2, "label": "date"}, {"element": 1, "label": "cost"}],
+	"filters": [{"element": 3, "type": "field"}, {"element": 4, "type": "auto-complete"}],
+	"groups": [1, 2],
+	"form": {
+			"label": "Test form",
+			"intro": "Intro to this form",
+			"layout": "template"
+		}
+}
+
+```
+
+### Group ###
+
+```json
+
+{
+	"id": 1,
+	"creator": 1,
+	"name": "tasks",
+	"label": "Tasks",
+	"repeat": false,
+	"repeats": {"min": 0, "max": 10}
+	"elements": [1, 2]
+}
+```
+### Element ###
+```json
+{
+	"id": 1,
+	"creator": 1,
+	"label: "Task name",
+	"name": "name",
+	"plugin" : {"type": "field", "length": 20, "password": false, "placeholder": "Enter a task"},
+	"tip": "tip text",
+	"validations": [{"type": "notempty", "msg": "please enter a create date"}]
+}
+```
+
+### User ###		
 		
+```json
+{
+	"id": 1,
+	"name": "Rob",
+	"email": "rob@test.com"
+	"groups": [1, 2]
+}
+```
 
-	user: [{
-		id: 1,
-		name: 'Rob',
-		email: 'rob@test.com'
-		groups: [1, 2]
-	}]
+### User Groups ###
 
-	groups: [{
-		id: 1,
-		label: 'Registered',
-		adaptors: [{site: 'http://myblog.com', 'type': 'Joomla', equivalent: 3}] // Map view access level of 3 to group id = 1
-	}]
-
+```json
+{
+	"id": 1,
+	"label": "Registered",
+	"adaptors": [
+		{"site": "http://myblog.com",
+		"type": "Joomla",
+		"equivalent": 3}
+		] // Map view access level of 3 to group id = 1
+}
 
 ```
 
