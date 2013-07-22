@@ -2,7 +2,7 @@ Apps:
 
 ```json
 	[{
-		"app": "Todo"
+		"app": "Todo",
 		"description": "My todos",
 		"creator": 1,
 		"createDate": "yyyy-mm-dd",
@@ -16,16 +16,16 @@ Lists
 
 	[
 			{
-			id: 1,
-			label: 'Outstanding Tasks',
-			order: [{element: 1, direction: 'desc', default: true}]
-			columns: [{element: 2, label: 'date'}, {element: 1, label: 'cost'}],
-			filters: [{element: 3, type: 'field'}, {element: 4, type: 'auto-complete'}],
-			groups: [1, 2],
-			form: {
-					label: 'Test form',
-					intro: 'Intro to this form',
-					layout: 'template'
+			"id": 1,
+			"label": "Outstanding Tasks",
+			"order": [{"element": 1, "direction": "desc", "default": true}]
+			"columns": [{"element": 2, "label": "date"}, {"element": 1, "label": "cost"}],
+			"filters": [{"element": 3, "type": "field"}, {"element": 4, "type": "auto-complete"}],
+			"groups": [1, 2],
+			"form": {
+					"label": "Test form",
+					"intro": "Intro to this form",
+					"layout": "template"
 				}
 		}
 	]
