@@ -1,6 +1,6 @@
 Apps:
 
-`
+```json
 	[{
 		app: 'Todo'
 		description: 'My todos',
@@ -8,7 +8,7 @@ Apps:
 		createDate: 'yyyy-mm-dd',
 		lists: [1, 2, 4]
 	}]
-`
+````
 
 Lists
 
