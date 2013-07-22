@@ -41,7 +41,7 @@ Lists forms, Groups & elements are not in apps - so they can be reused in multip
 	"name": "tasks",
 	"label": "Tasks",
 	"repeat": false,
-	"repeats": {"min": 0, "max": 10}
+	"repeats": {"min": 0, "max": 10},
 	"elements": [1, 2]
 }
 ```
@@ -50,7 +50,7 @@ Lists forms, Groups & elements are not in apps - so they can be reused in multip
 {
 	"id": 1,
 	"creator": 1,
-	"label: "Task name",
+	"label": "Task name",
 	"name": "name",
 	"plugin" : {"type": "field", "length": 20, "password": false, "placeholder": "Enter a task"},
 	"tip": "tip text",
