@@ -2,11 +2,11 @@ Apps:
 
 ```json
 	[{
-		"app": 'Todo'
-		description: 'My todos',
-		creator: 1,
-		createDate: 'yyyy-mm-dd',
-		lists: [1, 2, 4]
+		"app": "Todo"
+		"description": "My todos",
+		"creator": 1,
+		"createDate": "yyyy-mm-dd",
+		"lists": [1, 2, 4]
 	}]
 ```
 
