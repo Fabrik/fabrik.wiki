@@ -20,7 +20,8 @@ Lists forms, Groups & elements are not in apps - so they can be reused in multip
 	"label": "Outstanding Tasks",
 	"order": [{"element": 1, "direction": "desc", "default": true}],
 	"columns": [{"element": 2, "label": "date"}, {"element": 1, "label": "cost"}],
-	"filters": [{"element": 3, "type": "field"}, {"element": 4, "type": "auto-complete"}],
+	"user-filters": [{"element": 3, "type": "field"}, {"element": 4, "type": "auto-complete"}],
+	"pre-filters": [{"element": 3, "condition": "=", "value": "1", access="1", "type": "eval"}],
 	"groups": [1, 2],
 	"form": {
 			"label": "Test form",
