@@ -8,11 +8,11 @@ Apps:
 		createDate: 'yyyy-mm-dd',
 		lists: [1, 2, 4]
 	}]
-````
+```
 
 Lists
 
-`
+```json
 
 	[
 			{
@@ -29,14 +29,12 @@ Lists
 				}
 		}
 	]
-`
+```
 
 Lists forms, Groups & elements are not in apps - so they can be reused in multiple apps.
 
-`
+```json
 
-
-	
 	groups: [
 			{
 				id: 1,
@@ -83,7 +81,7 @@ Lists forms, Groups & elements are not in apps - so they can be reused in multip
 	}]
 
 
-`
+```
 
 ## What we'd add:
 
@@ -115,7 +113,7 @@ What we're not going to implement to start with :
 
 So possible record structure might be:
 
-`
+```json
 
 	// Main form record
 	{
@@ -131,11 +129,11 @@ So possible record structure might be:
 		checkbox: {'value1': true, 'value3': true},
 	}
 
-`
+```
 
 Elements could be repeatable if they're arrays:
 
-`
+```json
 
 	// Group (id = 1) records
 	{
@@ -145,7 +143,7 @@ Elements could be repeatable if they're arrays:
 		checkbox: [{'value1': true, 'value3': true}]
 	}
 
-`
+```
 
 ''URI Structure''
 
