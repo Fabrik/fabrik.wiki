@@ -58,4 +58,19 @@ A dialog window asks:
 I think you already guessed the purpose of the proposed changes - reusability of data. It's not impossible today as I explained in an example in section "Today". But with my proposed changes **we just can omit most of steps listed there, including creation of MySQL views** that (as I read somewhere) some hosts may be restricted to update. 
 
 ## Joins: multiparent list joins
+### Today
+
+We can already create multiparent list joins so that
+* from t1 to t2 from pk1 to fk1
+* from t1 to t2 from el2 to fk2
+* from t3 to t2 from pk3 to fk3
+
+and then the dataset in child (t2) looks like
+* id fk1 fk2 fk3
+* 1  pk1 el2 pk3
+* 2  pk1 el2 pk3
+
+that means `select * from t1 left join t3 on t3.pk1=t1.pk1 left join t2 on (t2.fk1=t1.pk1 AND t2.fk2=t1.el2 AND t2.fk3=t3.pk3)`
+
+We can't create with the same method the joins that would work rather as `left join t2 on (t2.fk1=t1.pk1 OR t2.fk2=t1.el2 OR t2.fk3=t3.pk3)`. If we need such approach we should use more clever ways and turn again towards MySQL views.
 (to be continued)
