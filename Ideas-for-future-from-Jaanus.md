@@ -8,11 +8,13 @@ We have 2 ways to create packages
 * for own site we can create package only by installing an exported package
 
 ### Suggestion
-Packages are created by default: when creating list & form we create also a new package or choose an existing package under which we create them. So they work also like categories.
+Packages are created by default just as db tables (no zip): when creating list & form we create also a new package or choose an existing package under which we create them. So they work also like categories.
 
-We can export each package, including or excluding optionally visualizations. In case when we need (do we?) to choose lists/forms to be included/excluded, we do it for both lists and corresponding forms (not separately). 
+We can export each package as zip, including or excluding optionally visualizations. In case when we need (do we?) to choose lists/forms to be included/excluded, we do it for both lists and corresponding forms (not separately). 
 
 We can import packages. In case when a package with this name already exists we can choose another name. 
+
+### Purpose - better exchangeabilty of solutions created with Fabrik
 
 ## Joins: autocreated table and element names
 ### Today
@@ -53,3 +55,6 @@ I think you already guessed the purpose of the proposed changes - reusability of
 * note - as both mysql views are simply querying a single table they are updateable so I can edit and submit new data
 
 With my proposed changes we just can omit most of steps listed above, including creation of MySQL views that (as I read somewhere) some hosts may be restricted to update. 
+
+## Joins: multiparent list joins
+(to be continued)
