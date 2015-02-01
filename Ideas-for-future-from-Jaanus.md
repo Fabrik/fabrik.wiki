@@ -86,13 +86,13 @@ An online registry contains musical and literatural works (incl song lyrics, sac
 
 Musical works main data:
 
-select * from work_main LEFT JOIN work_music_title_lang ON work_music_title_lang.work_main_id = work_main.id LEFT JOIN work_music on work_music.work_main_id = work_main.id LEFT JOIN work_authors on work_authors.work_main_id = work_main.id WHERE work_main.work_type_id = 1 (her a default role is composer)
+select * from work_main LEFT JOIN work_music_title_lang ON work_music_title_lang.work_main_id = work_main.id LEFT JOIN work_music on work_music.work_main_id = work_main.id LEFT JOIN work_authors on work_authors.work_main_id = work_main.id WHERE work_main.work_type_id = 1 (here a default role is composer)
 
-Musical works version data: select * from work_music LEFT join work_authors on work_authors.work_music_id = work_music.id (her a default role is arranger)
+Musical works version data: select * from work_music LEFT join work_authors on work_authors.work_music_id = work_music.id (here a default role is arranger)
 
 Literatural works main data
 
-select * from work_main LEFT JOIN work_lit on work_lit.work_main_id = work_main.id LEFT JOIN  work_authors on work_authors.work_main_id = work_main.id [LEFT JOIN work_music_title_lang ON work_music_title_lang.work_main_id = text_main.id ] WHERE work_main.work_type_id = 2 (her a default role is text author)
+select * from work_main LEFT JOIN work_lit on work_lit.work_main_id = work_main.id LEFT JOIN  work_authors on work_authors.work_main_id = work_main.id [LEFT JOIN work_music_title_lang ON work_music_title_lang.work_main_id = text_main.id ] WHERE work_main.work_type_id = 2 (here a default role is text author)
 
 Literatural works version data
 
