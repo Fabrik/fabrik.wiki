@@ -14,7 +14,9 @@ We can export each package as zip, including or excluding optionally visualizati
 
 We can import packages. In case when a package with this name already exists we can choose another name. 
 
-### Purpose - better exchangeabilty of solutions created with Fabrik
+### Purpose
+* better exchangeabilty of solutions created with Fabrik
+* easier management of Fabrik list/forms
 
 ## Joins: autocreated table and element names
 ### Today
