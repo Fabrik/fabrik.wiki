@@ -6,6 +6,7 @@ We have 2 ways to create packages
 
 * we choose lists & forms and export them for other sites
 * for own site we can create package only by installing an exported package
+
 ### Suggestion
 Packages are created by default: when creating list & form we create also a new package or choose an existing package under which we create them. So they work also like categories.
 
