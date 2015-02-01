@@ -70,13 +70,52 @@ and then the dataset in child (t2) looks like
 * 1  pk1 el2 pk3
 * 2  pk1 el2 pk3
 
-that means `select * from t1 left join t3 on t3.pk1=t1.pk1 left join t2 on (t2.fk1=t1.pk1 AND t2.fk2=t1.el2 AND t2.fk3=t3.pk3)`
+that means `select * from t1 left join t3 on t3.pk1=t1.pk1 left join t2 on (t2.fk1=t1.pk1 AND t2.fk2=t1.el2 AND t2.fk3=t3.pk3)` . Let's call it "method AND"
 
-We can't create with the same method the joins that would work rather as `left join t2 on (t2.fk1=t1.pk1 OR t2.fk2=t1.el2 OR t2.fk3=t3.pk3)`. But in some (not few) cases we would need such data set:
+We can't create with the same method the joins that would work rather as `left join t2 on (t2.fk1=t1.pk1 OR t2.fk2=t1.el2 OR t2.fk3=t3.pk3)`. Let's call it "method OR". But in many cases we would need such data set:
 * id fk1 fk2 fk3
 * 1  pk1  NULL NULL
 * 2  NULL NULL pk3
 * 3  NULL el2  NULL
 
 If we need such approach we should use more clever ways and turn again towards MySQL views.
-(to be continued)
+
+**Example (that works in reality):**
+
+An online registry contains musical and literatural works (incl song lyrics, sacred texts used in music ect). All main entries of works are in table work_main (where work_type_id equals respectively 1 or 2). Version data for musical works are built in work_music, literature data in work_lit, author data in work_authors. Additionally, we use work_music_title_lang as a bridge between data for musical and literatural works (work_main_id and text_main_id are both pointing to work_main.id, work_lit_id points to work_lit.id). There are more tables involved but for this example it's enough
+
+Musical works main data:
+
+select * from work_main LEFT JOIN work_music_title_lang ON work_music_title_lang.work_main_id = work_main.id LEFT JOIN work_music on work_music.work_main_id = work_main.id LEFT JOIN work_authors on work_authors.work_main_id = work_main.id WHERE work_main.work_type_id = 1 (her a default role is composer)
+
+Musical works version data: select * from work_music LEFT join work_authors on work_authors.work_music_id = work_music.id (her a default role is arranger)
+
+Literatural works main data
+
+select * from work_main LEFT JOIN work_lit on work_lit.work_main_id = work_main.id LEFT JOIN  work_authors on work_authors.work_main_id = work_main.id [LEFT JOIN work_music_title_lang ON work_music_title_lang.work_main_id = text_main.id ] WHERE work_main.work_type_id = 2 (her a default role is text author)
+
+Literatural works version data
+
+select * from work_lit LEFT JOIN work_authors on work_authors.work_lit_id = work_lit_id (default role - translator)
+
+When an user submits new musical work he can choose corresponding literatural work in joined group (work_music_title_lang). But what if the needed literatural work is not available there? We should then submit one. We can do it via frontend add of dbjoin element. 
+
+But here is a problem - sometimes the popup form produces a js error when submiting repeated joined data there. Anyway - it would be more convenient to submit also text author data via the musical work form. Unfortunately, as said, we can't do it using work_authors again as child table. Now is the time to create 2 MySQL views - work_authors_lit_main and work_authors_lit, both as select * from work_authors . And 2 new list joins:
+* from work_music_title_lang to work_authors_lit_main from text_main_id to work_main_id
+* from work_music_title_lang to work_authors_lit from work_lit_id to work_lit_id
+(use of words "from" and "to" is correspondending to the list admin where "to" means foreign key). 
+
+We make them repeated and in group admin we set minimum repeats to 0.
+
+Now - when we submit new musical work and 
+* there already exist a needed literatural work then we need only to select it in the dbjoin dropdown and do nothing else. In authors sections we just submit a composer and don't touch the literatural author groups that are closed. 
+* When needed text doesn't exist (let's say even no main data) then we open a frontent add popup, inside the popup another frontend add popup for parent data... when this all is submitted we fill the current form AND we add also text author (and if needed, translator) in corresponding groups.
+** after this new musical work is submitted - whoever is an administrator of literatural data, he/she sees that a new work is submitted and could verify whether the author data is full and correct
+
+### Suggestion
+We obviously need an option to choose whether the list join multiple parent -> single child is "method AND" or "method OR". When we choose the "method OR" then we would also need to choose the element that says us which fk element should be active for this joined data row.
+
+### Purpose
+Makes possible the use of more complex data manipulation without leaving the current form. Eliminates the need for MySQL views in form submission. 
+
+(will be completed/continued)
