@@ -113,7 +113,8 @@ Now - when we submit new musical work and
 ** after this new musical work is submitted - whoever is an administrator of literatural data, he/she sees that a new work is submitted and could verify whether the author data is full and correct
 
 ### Suggestion
-We obviously need an option to choose whether the list join multiple parent -> single child is "method AND" or "method OR". When we choose the "method OR" then we would also need to choose the element that says us which fk element should be active for this joined data row.
+We obviously need an option to choose whether the list join multiple parent -> single child is "method AND" or "method OR". 
+* When we choose the "method OR" then we would also need to choose the element that says us which fk element should be active for this joined data row.
 
 ### Purpose
 Makes possible the use of more complex data manipulation without leaving the current form. Eliminates the need for MySQL views in form submission. 
