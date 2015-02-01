@@ -110,7 +110,10 @@ We make them repeated and in group admin we set minimum repeats to 0.
 Now - when we submit new musical work and 
 * there already exist a needed literatural work then we need only to select it in the dbjoin dropdown and do nothing else. In authors sections we just submit a composer and don't touch the literatural author groups that are closed. 
 * When needed text doesn't exist (let's say even no main data) then we open a frontent add popup, inside the popup another frontend add popup for parent data... when this all is submitted we fill the current form AND we add also text author (and if needed, translator) in corresponding groups.
-** after this new musical work is submitted - whoever is an administrator of literatural data, he/she sees that a new work is submitted and could verify whether the author data is full and correct
+
+after this new musical work is submitted - 
+* whoever is an administrator of literatural data, he/she sees that a new work is submitted and could verify whether the author data is full and correct
+* the text authors are displayed also with the musical work data
 
 ### Suggestion
 We obviously need an option to choose whether the list join multiple parent -> single child is "method AND" or "method OR". 
