@@ -24,7 +24,7 @@ List joins - when creating a group and then making it as repeated, we get a new 
 
 Repeatelements - when creating dbjoin/cdd as checkboxes or multiselect, fileupload in ajax mode etc, we get a bridge table named `[your_parent_table_name]_repeat_[your_element_name]` containing fields `parent_id` and `[your_element_name]`
 
-When I want that a repeatelement would build a real bridge between data in two tables
+When I want that a repeatelement would be a real bridge between data in two tables
 * under one list `[table_1]` I create element `[table_2_id]` that creates table 
 `[table_1]_repeat_[table_2_id]` containing fields `parent_id` and `[table_2_id]`
 * under second list `[table_2]` I create element `[table_1_id]`  that creates table 
