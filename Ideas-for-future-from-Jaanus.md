@@ -22,6 +22,16 @@ List joins - when creating a group and then making it as repeated, we get a new 
 
 Repeatelements - when creating dbjoin/cdd as checkboxes or multiselect, fileupload in ajax mode etc, we get a bridge table named `[your_parent_table_name]_repeat_[your_element_name]` containing fields `parent_id` and `[your_element_name]`
 
+When I want that a repeatelement would build a real bridge between data in two tables
+* under one list `[table_1]` I create element `[table_2_id]` that creates table 
+`[table_1]_repeat_[table_2_id]` containing fields `parent_id` and `[table_2_id]`
+* under second list `[table_2]` I create element `[table_1_id]`  that creates table 
+`[table_2]_repeat_[table_1_id]` containing fields `parent_id` and `[table_1_id]`
+* now I create a third table `[table_1_id]_repeat_[table_2_id]` with fields `id`, `[table_1_id]`, `[table_2_id]`, `params`
+* then I replace the table `[table_1]_repeat_[table_2_id]` with a MySQL view with the same name as SELECT `id`, `[table_1_id]` as `parent_id`, `[table_2_id]`, `params` FROM `[table_1_id]_repeat_[table_2_id]`
+* and I do respectively the same with `[table_2]_repeat_[table_1_id]`
+* note - as both mysql views are simply querying a single table they are updateable so I can edit and submit new data
+
 ### Suggestions
 Autocreated table name 
 
@@ -43,17 +53,7 @@ A dialog window asks:
 * repeatelement: there is already a bridge table between db fields `[your_parent_table_pk]` and `[your_element_name]`. Would you still like to create a new one? Options "No, use an existing one", "Yes, create new", "cancel". 
 
 ### Purpose
-I think you already guessed the purpose of the proposed changes - reusability of data. It's not impossible today but... I give an example concerning repeatelements like dbjoin/cdd checkboxes. Today when I really want that it would be a real bridge between data in two tables
-* under one list `[table_1]` I create element `[table_2_id]` that creates table 
-`[table_1]_repeat_[table_2_id]` containing fields `parent_id` and `[table_2_id]`
-* under second list `[table_2]` I create element `[table_1_id]`  that creates table 
-`[table_2]_repeat_[table_1_id]` containing fields `parent_id` and `[table_1_id]`
-* now I create a third table `[table_1_id]_repeat_[table_2_id]` with fields `id`, `[table_1_id]`, `[table_2_id]`, `params`
-* then I replace the table `[table_1]_repeat_[table_2_id]` with a MySQL view with the same name as SELECT `id`, `[table_1_id]` as `parent_id`, `[table_2_id]`, `params` FROM `[table_1_id]_repeat_[table_2_id]`
-* and I do respectively the same with `[table_2]_repeat_[table_1_id]`
-* note - as both mysql views are simply querying a single table they are updateable so I can edit and submit new data
-
-With my proposed changes we just can omit most of steps listed above, including creation of MySQL views that (as I read somewhere) some hosts may be restricted to update. 
+I think you already guessed the purpose of the proposed changes - reusability of data. It's not impossible today as I explained in an example in section "Today". But with my proposed changes **we just can omit most of steps listed there, including creation of MySQL views** that (as I read somewhere) some hosts may be restricted to update. 
 
 ## Joins: multiparent list joins
 (to be continued)
