@@ -72,5 +72,11 @@ and then the dataset in child (t2) looks like
 
 that means `select * from t1 left join t3 on t3.pk1=t1.pk1 left join t2 on (t2.fk1=t1.pk1 AND t2.fk2=t1.el2 AND t2.fk3=t3.pk3)`
 
-We can't create with the same method the joins that would work rather as `left join t2 on (t2.fk1=t1.pk1 OR t2.fk2=t1.el2 OR t2.fk3=t3.pk3)`. If we need such approach we should use more clever ways and turn again towards MySQL views.
+We can't create with the same method the joins that would work rather as `left join t2 on (t2.fk1=t1.pk1 OR t2.fk2=t1.el2 OR t2.fk3=t3.pk3)`. But in some (not few) cases we would need such data set:
+* id fk1 fk2 fk3
+* 1  pk1  NULL NULL
+* 2  NULL NULL pk3
+* 3  NULL el2  NULL
+
+If we need such approach we should use more clever ways and turn again towards MySQL views.
 (to be continued)
