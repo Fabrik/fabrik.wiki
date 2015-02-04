@@ -16,7 +16,7 @@ We can import packages. In case when a package with this name already exists we 
 
 ### Purpose
 * better exchangeabilty of solutions created with Fabrik
-* easier management of Fabrik list/forms
+* easier management of Fabrik list/forms which are categorized
 
 ## Joins: autocreated table and element names
 ### Today
