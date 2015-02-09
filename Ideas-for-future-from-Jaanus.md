@@ -52,7 +52,7 @@ What if you try to create
 A dialog window asks: 
 
 * group: there is already a bridge table between `[your_parent_table_name]` and `[user_defined_name]` called `[user_defined_name]_repeat_[your_parent_table_name]`. Would you still like to create a new one called `[your_parent_table_name]_repeat_[user_defined_name]`? Options "No, use an existing one", "Yes, create new", "cancel". 
-* repeatelement: there is already a bridge table between db fields `[your_parent_table_pk]` and `[your_element_name]`. Would you still like to create a new one? Options "No, use an existing one", "Yes, create new", "cancel". 
+* repeatelement: there is already a bridge table between db fields `[your_parent_table_pk]` and `[your_element_name]` called `[your_element_name]_repeat_[your_parent_table_pk]`. Would you still like to create a new one called `[your_parent_table_pk]_repeat_[your_element_name]`? Options "No, use an existing one", "Yes, create new", "cancel". 
 
 ### Purpose
 I think you already guessed the purpose of the proposed changes - reusability of data. It's not impossible today as I explained in an example in section "Today". But with my proposed changes **we just can omit most of steps listed there, including creation of MySQL views** that (as I read somewhere) some hosts may be restricted to update. 
