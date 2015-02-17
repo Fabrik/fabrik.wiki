@@ -62,7 +62,7 @@ I think you already guessed the purpose of the proposed changes - reusability of
 
 We can already create multiparent list joins so that
 * from t1 to t2 from pk1 to fk1
-* from t1 to t2 from el2 to fk2
+* from t1 to t2 from el2 to fk2 [NOTE - hugh - this won't work, as we assume that one end of any join is a PK]
 * from t3 to t2 from pk3 to fk3
 
 and then the dataset in child (t2) looks like
